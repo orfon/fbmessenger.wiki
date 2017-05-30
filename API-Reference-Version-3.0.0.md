@@ -1,23 +1,42 @@
 ## Classes
 
 <dl>
+<dt><a href="#GraphApiError">GraphApiError</a></dt>
+<dd></dd>
 <dt><a href="#MultipartStream">MultipartStream</a></dt>
+<dd></dd>
+<dt><a href="#FBMessenger">FBMessenger</a></dt>
 <dd></dd>
 </dl>
 
-## Constants
+<a name="GraphApiError"></a>
 
-<dl>
-<dt><a href="#GraphApiError">GraphApiError</a> : <code><a href="#GraphApiError">GraphApiError</a></code></dt>
-<dd><p>Error to be thrown for Graph API exceptions and errors. The original response
-with all error details is stored in the <code>response</code> property.</p>
-</dd>
-<dt><a href="#FBMessenger">FBMessenger</a> : <code><a href="#FBMessenger">FBMessenger</a></code></dt>
-<dd><p>A Facebook Messenger bot client. It manages the HTTPS-based communication with the API endpoint
-and handles potential error. The supported Graph API level is v2.9.</p>
-</dd>
-</dl>
+## GraphApiError
+**Kind**: global class  
 
+* [GraphApiError](#GraphApiError)
+    * [new GraphApiError()](#new_GraphApiError_new)
+    * [.message](#GraphApiError+message)
+    * [.response](#GraphApiError+response)
+
+<a name="new_GraphApiError_new"></a>
+
+### new GraphApiError()
+Error to be thrown for Graph API exceptions and errors. The original response
+with all error details is stored in the `response` property.
+
+<a name="GraphApiError+message"></a>
+
+### graphApiError.message
+The error message.
+
+**Kind**: instance property of [<code>GraphApiError</code>](#GraphApiError)  
+<a name="GraphApiError+response"></a>
+
+### graphApiError.response
+Original response JSON returned by the Graph API.
+
+**Kind**: instance property of [<code>GraphApiError</code>](#GraphApiError)  
 <a name="MultipartStream"></a>
 
 ## MultipartStream
@@ -52,45 +71,13 @@ Name of the file
 Input source or path
 
 **Kind**: instance property of [<code>MultipartStream</code>](#MultipartStream)  
-<a name="GraphApiError"></a>
-
-## GraphApiError : [<code>GraphApiError</code>](#GraphApiError)
-Error to be thrown for Graph API exceptions and errors. The original response
-with all error details is stored in the `response` property.
-
-**Kind**: global constant  
-
-* [GraphApiError](#GraphApiError) : [<code>GraphApiError</code>](#GraphApiError)
-    * [.message](#GraphApiError+message)
-    * [.response](#GraphApiError+response)
-
-<a name="GraphApiError+message"></a>
-
-### graphApiError.message
-The error message.
-
-**Kind**: instance property of [<code>GraphApiError</code>](#GraphApiError)  
-<a name="GraphApiError+response"></a>
-
-### graphApiError.response
-Original response JSON returned by the Graph API.
-
-**Kind**: instance property of [<code>GraphApiError</code>](#GraphApiError)  
 <a name="FBMessenger"></a>
 
-## FBMessenger : [<code>FBMessenger</code>](#FBMessenger)
-A Facebook Messenger bot client. It manages the HTTPS-based communication with the API endpoint
-and handles potential error. The supported Graph API level is v2.9.
+## FBMessenger
+**Kind**: global class  
 
-**Kind**: global constant  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| pageAccessToken | <code>string</code> | the bot's access token to a Facebook page |
-| batched | <code>boolean</code> | batch requests into a single Graph API call until `.sendBatch()` is called.                          Note: `MultipartStream` attachments can't be batched and are immediately sent. |
-
-
-* [FBMessenger](#FBMessenger) : [<code>FBMessenger</code>](#FBMessenger)
+* [FBMessenger](#FBMessenger)
+    * [new FBMessenger(pageAccessToken, batched)](#new_FBMessenger_new)
     * [.sendBatch()](#FBMessenger+sendBatch)
     * [.sendSenderAction(id, action)](#FBMessenger+sendSenderAction)
     * [.sendTextMessage(id, messageText, notificationType, tag)](#FBMessenger+sendTextMessage)
@@ -116,6 +103,18 @@ and handles potential error. The supported Graph API level is v2.9.
     * [.getDailyUniqueConversations()](#FBMessenger+getDailyUniqueConversations)
     * [.getMessengerCode(type, imageSize, ref)](#FBMessenger+getMessengerCode) ⇒ <code>string</code>
     * [.uploadAttachment(type, url)](#FBMessenger+uploadAttachment) ⇒ <code>string</code>
+
+<a name="new_FBMessenger_new"></a>
+
+### new FBMessenger(pageAccessToken, batched)
+A Facebook Messenger bot client. It manages the HTTPS-based communication with the API endpoint
+and handles potential error. The supported Graph API level is v2.9.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| pageAccessToken | <code>string</code> | the bot's access token to a Facebook page |
+| batched | <code>boolean</code> | batch requests into a single Graph API call until `.sendBatch()` is called.                          Note: `MultipartStream` attachments can't be batched and are immediately sent. |
 
 <a name="FBMessenger+sendBatch"></a>
 
